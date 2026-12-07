@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}任务详情 - 个人待办事项管理系统{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1 class="page-title">任务详情</h1>
+  <a class="btn btn-ghost" href="{{ url_for('tasks') }}">返回任务列表</a>
+</div>
+
+<div class="card">
+  <dl class="detail-list">
+    <dt>任务ID：</dt><dd>{{ task.id }}</dd>
+    <dt>标题：</dt><dd>{{ task.title }}</dd>
+    <dt>内容：</dt><dd class="pre">{{ task.content }}</dd>
+    <dt>优先级：</dt><dd>{{ task.priority }}</dd>
+    <dt>截止时间：</dt><dd>{{ task.deadline }}</dd>
+    <dt>所属分类：</dt><dd>{{ task.category }}</dd>
+    <dt>状态：</dt><dd><span class="tag tag-{{ task.status_class }}">{{ task.status_text }}</span></dd>
+  </dl>
+
+  <div class="detail-actions">
+    <a class="btn btn-primary" href="{{ url_for('task_edit', tid=task.id) }}">编辑任务</a>
+    <form method="post" action="{{ url_for('task_done', tid=task.id) }}" class="inline">
+      <button class="btn" type="submit">标记完成</button>
+    </form>
+    <form method="post" action="{{ url_for('task_delete', tid=task.id) }}" class="inline"
+          onsubmit="return confirm('确定删除任务「{{ task.title }}」？');">
+      <button class="btn btn-danger" type="submit">删除任务</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

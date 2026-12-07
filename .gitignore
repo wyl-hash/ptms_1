@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+*.log
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/secret_key
+data/vapid_private.pem
+data/vapid_public.txt
+build/
+dist/
+*.spec
+.idea/

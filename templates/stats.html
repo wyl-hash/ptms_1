@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}统计数据 - 个人待办事项管理系统{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1 class="page-title">统计数据</h1>
+  <a class="btn btn-ghost" href="{{ url_for('tasks') }}">返回任务列表</a>
+</div>
+
+<div class="card">
+  <pre class="stats-block">====任务统计数据====
+总任务数：{{ stats.total }}
+已完成：{{ stats.finish }}
+待完成：{{ stats.pending }}
+延期任务：{{ stats.delay }}</pre>
+</div>
+{% endblock %}

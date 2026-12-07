@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ '新增任务' if mode == 'add' else '编辑任务' }} - 个人待办事项管理系统{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1 class="page-title">{{ '新增任务' if mode == 'add' else '编辑任务' }}</h1>
+  <a class="btn btn-ghost" href="{{ url_for('tasks') }}">返回任务列表</a>
+</div>
+
+<form method="post" class="card form-stack"
+      action="{{ url_for('task_add') if mode == 'add' else url_for('task_edit', tid=tid) }}">
+  <label class="field">
+    <span>标题 <em class="req">*</em></span>
+    <input type="text" name="title" value="{{ task.title }}" required maxlength="200">
+  </label>
+
+  <label class="field">
+    <span>描述</span>
+    <input type="text" name="content" value="{{ task.content }}" maxlength="500">
+  </label>
+
+  <label class="field">
+    <span>优先级(1低-3高)</span>
+    <input type="text" name="priority" value="{{ task.priority }}" list="priority-options" maxlength="10">
+    <datalist id="priority-options">
+      <option value="1"></option>
+      <option value="2"></option>
+      <option value="3"></option>
+    </datalist>
+  </label>
+
+  <label class="field">
+    <span>截止时间(yyyy-MM-dd)</span>
+    <input type="date" name="deadline" value="{{ task.deadline }}">
+  </label>
+
+  <label class="field">
+    <span>分类</span>
+    <select name="category">
+      <option value="">（不选分类）</option>
+      {% for c in cats %}
+        <option value="{{ c }}" {{ 'selected' if task.category == c else '' }}>{{ c }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">提交</button>
+    <a class="btn btn-ghost" href="{{ url_for('tasks') }}">取消</a>
+  </div>
+</form>
+{% endblock %}

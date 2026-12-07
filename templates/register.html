@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}注册 - 个人待办事项管理系统{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <h1 class="auth-title">注册新账号</h1>
+  <p class="auth-sub">用户名、密码不能为空</p>
+
+  <form method="post" class="auth-form">
+    <label class="field">
+      <span>用户名：</span>
+      <input type="text" name="username" value="{{ username }}" required autofocus autocomplete="username">
+    </label>
+    <label class="field">
+      <span>密　码：</span>
+      <input type="password" name="password" required autocomplete="new-password">
+    </label>
+    <div class="auth-actions">
+      <button class="btn btn-primary" type="submit">注册</button>
+      <a class="btn" href="{{ url_for('login') }}">返回登录</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

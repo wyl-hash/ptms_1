@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: ptms-1
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 60
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      - key: PTMS_TZ
+        value: Asia/Shanghai
+      - key: PTMS_SECRET_KEY
+        generateValue: true
+      - key: PTMS_ENABLE_SCHEDULER
+        value: "1"
+      - key: PTMS_VAPID_PRIVATE_KEY
+        sync: false
+      - key: PTMS_VAPID_PUBLIC_KEY
+        sync: false
+      - key: PTMS_VAPID_SUB
+        value: mailto:admin@example.com

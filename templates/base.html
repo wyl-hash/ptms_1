@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}个人待办事项管理系统{% endblock %}</title>
+  <meta name="theme-color" content="#8e9c8a">
+  <meta name="description" content="个人待办事项管理系统 · 手机可安装，到期自动闹钟提醒">
+  <link rel="manifest" href="{{ url_for('manifest') }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="待办">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% if session.get('uid') %}
+<header class="topbar">
+  <div class="brand">📋 个人待办事项管理系统</div>
+  <nav class="nav">
+    <a href="{{ url_for('tasks') }}"
+       class="{{ 'active' if request.endpoint in ('tasks', 'task_add', 'task_edit', 'task_detail') else '' }}">任务列表</a>
+    <a href="{{ url_for('categories') }}"
+       class="{{ 'active' if request.endpoint == 'categories' else '' }}">分类管理</a>
+    <a href="{{ url_for('stats') }}"
+       class="{{ 'active' if request.endpoint == 'stats' else '' }}">统计数据</a>
+    <a href="{{ url_for('change_password') }}"
+       class="{{ 'active' if request.endpoint == 'change_password' else '' }}">修改密码</a>
+  </nav>
+  <div class="user-box">
+    <span class="avatar">{{ (session.get('username') or '?')[0]|upper }}</span>
+    <span class="user-name">{{ session.get('username') }}</span>
+    <a class="logout" href="{{ url_for('logout') }}">退出</a>
+  </div>
+</header>
+
+<div class="app-bar">
+  <button type="button" id="btn-install" class="btn btn-tiny btn-install" hidden>📲 安装到手机桌面</button>
+  <button type="button" id="btn-enable-alarm" class="btn btn-tiny" hidden>⏰ 开启到期闹钟</button>
+  <button type="button" id="btn-test-push" class="btn btn-tiny" hidden>🔔 发送测试提醒</button>
+  <span class="app-bar-hint" id="alarm-state"></span>
+</div>
+{% endif %}
+
+<main class="container {% if not session.get('uid') %}container-auth{% endif %}">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-area">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+{% if session.get('uid') %}
+<div id="reminder-mask" class="modal-mask" hidden>
+  <div class="modal">
+    <div class="modal-title">任务到期提醒</div>
+    <div class="modal-body" id="reminder-body"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-primary" id="reminder-ok">确定</button>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

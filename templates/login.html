@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}个人待办事项管理系统 - 登录{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <h1 class="auth-title">个人待办事项管理系统</h1>
+  <p class="auth-sub">登录后管理你的待办任务</p>
+
+  <form method="post" class="auth-form">
+    <label class="field">
+      <span>用户名：</span>
+      <input type="text" name="username" value="{{ username }}" required autofocus autocomplete="username">
+    </label>
+    <label class="field">
+      <span>密　码：</span>
+      <input type="password" name="password" required autocomplete="current-password">
+    </label>
+    <div class="auth-actions">
+      <button class="btn btn-primary" type="submit">登录</button>
+      <a class="btn" href="{{ url_for('register') }}">注册</a>
+      <a class="btn" href="{{ url_for('change_password') }}">修改密码</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

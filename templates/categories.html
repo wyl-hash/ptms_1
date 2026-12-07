@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}分类管理 - 个人待办事项管理系统{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1 class="page-title">分类管理</h1>
+  <a class="btn btn-ghost" href="{{ url_for('tasks') }}">返回任务列表</a>
+</div>
+
+<div class="table-wrap">
+  <table class="task-table">
+    <thead>
+      <tr>
+        <th class="w-id">ID</th>
+        <th>分类名称</th>
+        <th class="w-count">任务数</th>
+        <th class="w-ops">操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in cats %}
+      <tr>
+        <td class="muted">{{ c.id }}</td>
+        <td>
+          <form method="post" action="{{ url_for('category_rename', cid=c.id) }}" class="inline">
+            <input type="text" name="name" value="{{ c.name }}" maxlength="50" required class="inline-input">
+            <button class="btn btn-tiny" type="submit">改名</button>
+          </form>
+        </td>
+        <td>{{ c.count }}</td>
+        <td class="cell-ops">
+          <form method="post" action="{{ url_for('category_delete', cid=c.id) }}" class="inline"
+                onsubmit="return confirm('删除分类「{{ c.name }}」？该分类下的任务会变为无分类。');">
+            <button class="btn btn-tiny btn-danger" type="submit">删除</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" class="empty">还没有分类，请在下方新增</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<form method="post" action="{{ url_for('categories') }}" class="panel add-category">
+  <span class="label">新增名称：</span>
+  <input type="text" name="name" maxlength="50" required class="search-input">
+  <button class="btn btn-primary" type="submit">新增</button>
+</form>
+{% endblock %}
